@@ -1,0 +1,13 @@
+project_id = "hanta-design-construction"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+enable_signup = false
