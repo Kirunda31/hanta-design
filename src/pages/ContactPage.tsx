@@ -47,6 +47,9 @@ export default function ContactPage() {
   const email = settingText(contacts, 'email', defaults.email)
   const hours = settingText(contacts, 'hours', defaults.hours)
   const whatsapp = settingText(contacts, 'whatsapp', phone).replace(/\D/g, '')
+  const pageEyebrow = settingText(contacts, 'pageEyebrow', 'Start Your Project')
+  const pageTitle = settingText(contacts, 'pageTitle', 'Request a Project Quote')
+  const pageDescription = settingText(contacts, 'pageDescription', 'Share your plot location, scope, and timeline. Our Kampala architectural and engineering team will respond with a preliminary assessment within two business days.')
   const { register, control, handleSubmit, reset, formState: { errors } } = useForm<ContactFields>({
     resolver: zodResolver(contactSchema),
     defaultValues: { full_name: '', phone: '', email: '', service: '', location: '', budget_range: '', message: '', file: undefined },
@@ -66,7 +69,7 @@ export default function ContactPage() {
   const fieldError = (message?: string) => message && <span className="text-xs font-normal text-red-700" role="alert">{message}</span>
 
   return <>
-    <PageIntro eyebrow="Start Your Project" title="Request a Project Quote" pageTitle="Contact & Quote Request" description="Share your plot location, scope, and timeline. Our Kampala architectural and engineering team will respond with a preliminary assessment within two business days." />
+    <PageIntro eyebrow={pageEyebrow} title={pageTitle} pageTitle="Contact & Quote Request" description={pageDescription} />
     <main className="bg-warm"><section className="mx-auto grid max-w-site items-start gap-6 px-5 py-12 md:px-8 md:py-20 lg:grid-cols-12">
       <section className="rounded border border-border bg-white p-5 sm:p-8 lg:col-span-7" aria-labelledby="brief-title"><h2 id="brief-title" className="font-display text-2xl font-semibold">Project Brief</h2><p className="mt-2 text-sm text-muted">Fields marked with * help us prepare an accurate preliminary estimate.</p>
         <form className="mt-7 flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)} noValidate>

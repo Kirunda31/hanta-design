@@ -14,6 +14,7 @@ const AdminResetPasswordPage = lazy(() => import('./admin/AdminResetPasswordPage
 const AdminPlaceholderPage = lazy(() => import('./admin/AdminPlaceholderPage'))
 const AdminLayout = lazy(() => import('./admin/AdminLayout'))
 const DashboardPage = lazy(() => import('./admin/DashboardPage'))
+const AdminContentPage = lazy(() => import('./admin/AdminContentPage'))
 const ProtectedRoute = lazy(() => import('./admin/ProtectedRoute'))
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
       <Route element={<Suspense fallback={<Loading />}><ProtectedRoute /></Suspense>}>
         <Route path="/admin" element={<Suspense fallback={<Loading />}><AdminLayout /></Suspense>}>
           <Route index element={<Suspense fallback={<Loading />}><DashboardPage /></Suspense>} />
+          <Route path="content" element={<Suspense fallback={<Loading />}><AdminContentPage /></Suspense>} />
           <Route path="*" element={<Suspense fallback={<Loading />}><AdminPlaceholderPage /></Suspense>} />
         </Route>
       </Route>

@@ -26,10 +26,11 @@ export default function HomePage() {
   const statsSettings = settings.data?.stats
   const heroText = (key: string, fallback: string) => typeof hero?.[key] === 'string' ? hero[key] as string : fallback
   const statValue = (key: string, fallback: number) => typeof statsSettings?.[key] === 'number' ? statsSettings[key] as number : fallback
+  const statLabel = (key: string, fallback: string) => typeof statsSettings?.[key] === 'string' ? statsSettings[key] as string : fallback
   const stats = [
-    { value: `${statValue('projectsDelivered', 120)}+`, label: 'Projects completed across Uganda' },
-    { value: `${statValue('yearsExperience', 14)} Years`, label: 'Architectural & structural experience' },
-    { value: `${statValue('clientSatisfaction', 98)}%`, label: 'Happy residential & commercial clients' },
+    { value: `${statValue('projectsDelivered', 120)}+`, label: statLabel('projectsLabel', 'Projects completed across Uganda') },
+    { value: `${statValue('yearsExperience', 14)} Years`, label: statLabel('experienceLabel', 'Architectural & structural experience') },
+    { value: `${statValue('clientSatisfaction', 98)}%`, label: statLabel('satisfactionLabel', 'Happy residential & commercial clients') },
   ]
 
   return <>

@@ -10,6 +10,8 @@ Website and admin workspace for Hanta Design & Construction, built with React, V
 
 The public website runs at `http://localhost:5173`; the admin sign-in is at `/admin/login`.
 
+The admin **Website content** section lets authorized staff update the home page hero and statistics, About page story and mission/vision, and Contact page introduction and studio details. Saved changes appear on the public site through Supabase.
+
 ## Supabase setup
 
 The schema and starter content are in `supabase/schema.sql`. Apply it in the Supabase SQL Editor. Keep **Allow new users to sign up** disabled in the hosted project's Auth settings. Admin-created accounts receive a staff profile; promote the first administrator with the SQL in `supabase/README.md`.
